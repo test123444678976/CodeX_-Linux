@@ -8,7 +8,7 @@ O workflow **LFS source validation** descarrega os manifestos oficiais do livro 
 
 ## Executar
 
-No GitHub, abre **Actions → LFS source validation → Run workflow**. O workflow também corre quando scripts ou a configuração do próprio workflow mudam em `main`.
+No GitHub, abre **Actions → LFS source preparation → Run workflow**. Podes escolher se queres só os manifestos ou também descarregar e validar todos os arquivos (vários GB). O workflow também corre quando scripts ou a configuração do próprio workflow mudam em `main`.
 
 ## Etapas do projeto
 
