@@ -1,4 +1,4 @@
-name: LFS source validation
+name: LFS source and workspace validation
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ jobs:
         run: bash scripts/prepare-lfs-tree.sh
       - name: Fetch and verify official LFS source archives
         run: bash scripts/fetch-lfs-sources.sh
-      - name: Upload prepared workspace and source metadata
+      - name: Upload preparation metadata
         uses: actions/upload-artifact@v4
         with:
           name: lfs-12.3-systemd-preparation
@@ -31,5 +31,6 @@ jobs:
             build/lfs/.lfs-root
             build/lfs/tools/
             build/lfs/sources/
-            build/lfs-sources/
+            build/lfs-sources/wget-list
+            build/lfs-sources/md5sums
           retention-days: 7
