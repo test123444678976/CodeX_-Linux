@@ -19,10 +19,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check LFS host prerequisites
         run: bash scripts/check-host.sh
+      - name: Prepare isolated LFS workspace
+        run: bash scripts/prepare-lfs-tree.sh
       - name: Fetch and verify official LFS source archives
         run: bash scripts/fetch-lfs-sources.sh
-      - uses: actions/upload-artifact@v4
+      - name: Upload prepared workspace and source metadata
+        uses: actions/upload-artifact@v4
         with:
-          name: lfs-12.3-systemd-source-metadata
-          path: build/lfs-sources/
+          name: lfs-12.3-systemd-preparation
+          path: |
+            build/lfs/.lfs-root
+            build/lfs/tools/
+            build/lfs/sources/
+            build/lfs-sources/
           retention-days: 7
