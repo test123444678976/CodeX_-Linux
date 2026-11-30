@@ -23,7 +23,7 @@ jobs:
         run: bash scripts/prepare-lfs-tree.sh
       - name: Fetch and verify official LFS source archives
         run: bash scripts/fetch-lfs-sources.sh
-      - name: Upload preparation metadata
+      - name: Validate LFS workspace\n        run: bash scripts/validate-lfs-workspace.sh\n      - name: Upload preparation metadata
         uses: actions/upload-artifact@v4
         with:
           name: lfs-12.3-systemd-preparation
