@@ -25,4 +25,4 @@ jobs:
       - name: Run ShellCheck
         run: shellcheck scripts/*.sh
       - name: Check workflow YAML syntax
-        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/build-iso.yml"); YAML.load_file(".github/workflows/validate-scripts.yml")'
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/build-iso.yml"); YAML.load_file(".github/workflows/validate-scripts.yml", aliases: true)'
