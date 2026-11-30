@@ -1,4 +1,4 @@
-# Codex Linux
+# CodeX_ Linux
 
 Projeto para construir uma distribuição Linux baseada em Linux From Scratch (LFS), com objetivo de chegar a uma ISO live com LXQt.
 
