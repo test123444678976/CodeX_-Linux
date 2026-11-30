@@ -1,31 +1,30 @@
-name: Build LFS system image
+name: LFS source validation
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/build-iso.yml'
 
 permissions:
   contents: read
 
 jobs:
-  lfs:
+  validate-sources:
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install LFS host tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential bison gawk texinfo wget xz-utils file python3 bc
-          df -h /
-      - name: Build LFS
-        run: |
-          set -euxo pipefail
-          chmod +x scripts/build-lfs.sh
-          sudo scripts/build-lfs.sh
-      - name: Upload root filesystem archive
+      - name: Install download tools
+        run: sudo apt-get update && sudo apt-get install -y wget
+      - name: Download and verify LFS 12.3-systemd sources
+        run: bash scripts/build-lfs.sh
+      - name: Upload verified source lists
         uses: actions/upload-artifact@v4
         with:
-          name: codex-lfs-rootfs
-          path: dist/codex-lfs-rootfs.tar.xz
+          name: lfs-12.3-systemd-source-metadata
+          path: build/lfs-sources/
           if-no-files-found: error
           retention-days: 7
