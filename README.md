@@ -4,7 +4,7 @@ Projeto de distribuição **Linux From Scratch (LFS)** com objetivo de chegar a 
 
 ## Estado atual
 
-O workflow **LFS source validation** descarrega as fontes listadas pelo livro oficial LFS 12.3-systemd e valida os checksums MD5 publicados pelo projeto LFS. Esta etapa **não compila ainda o sistema, não cria root filesystem e não gera ISO**.
+O workflow **LFS source validation** descarrega as fontes oficiais do livro LFS 12.3-systemd e valida os checksums publicados pelo projeto LFS. Esta etapa **não compila ainda o sistema, não cria root filesystem e não gera ISO**. O script está em `scripts/fetch-lfs-sources.sh`.
 
 ## Executar
 
