@@ -42,8 +42,7 @@ jobs:
           name: lfs-12.3-systemd-preparation
           path: |
             build/lfs/.lfs-root
-            build/lfs/tools/
-            build/lfs/sources/
+            build/lfs-preparation.txt
             build/lfs-sources/wget-list
             build/lfs-sources/md5sums
           retention-days: 7
