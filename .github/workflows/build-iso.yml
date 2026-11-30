@@ -45,10 +45,10 @@ jobs:
       - name: Fetch LFS source manifests
         run: bash scripts/fetch-lfs-sources.sh
 
-      - name: Download and verify source archives
+      - name: Download first-stage toolchain sources
         if: ${{ inputs.download_archives }}
         env:
-          DOWNLOAD_ARCHIVES: "1"
+          SOURCE_SET: toolchain
         run: bash scripts/fetch-lfs-sources.sh
 
       - name: Validate LFS workspace
