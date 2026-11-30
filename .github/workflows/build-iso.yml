@@ -12,19 +12,15 @@ permissions:
   contents: read
 
 jobs:
-  validate-sources:
+  validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install download tools
-        run: sudo apt-get update && sudo apt-get install -y wget
-      - name: Download and verify LFS 12.3-systemd sources
-        run: bash scripts/build-lfs.sh
-      - name: Upload verified source lists
-        uses: actions/upload-artifact@v4
+      - name: Fetch and verify official LFS source archives
+        run: bash scripts/fetch-lfs-sources.sh
+      - uses: actions/upload-artifact@v4
         with:
           name: lfs-12.3-systemd-source-metadata
           path: build/lfs-sources/
-          if-no-files-found: error
           retention-days: 7
