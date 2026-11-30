@@ -4,7 +4,7 @@ Projeto de distribuição **Linux From Scratch (LFS)** com objetivo de chegar a 
 
 ## Estado atual
 
-O workflow **LFS source validation** descarrega os manifestos oficiais do livro LFS 12.3-systemd. O download de todos os arquivos (vários GB) é opcional e não corre no runner padrão. Esta etapa **não compila ainda o sistema, não cria root filesystem e não gera ISO**. Os scripts `scripts/check-host.sh`, `scripts/prepare-lfs-tree.sh` e `scripts/fetch-lfs-sources.sh` verificam ferramentas do host, preparam uma árvore isolada dentro do workspace e validam as fontes.
+O workflow **LFS source preparation** descarrega os manifestos oficiais do livro LFS 12.3-systemd. O download de todos os arquivos (vários GB) é opcional e não corre no runner padrão. Esta etapa **não compila ainda o sistema, não cria root filesystem e não gera ISO**. Os scripts `scripts/check-host.sh`, `scripts/prepare-lfs-tree.sh`, `scripts/fetch-lfs-sources.sh` e `scripts/validate-lfs-workspace.sh` verificam ferramentas, preparam a árvore isolada, obtêm os manifestos e geram um relatório da preparação.
 
 ## Executar
 
