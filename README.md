@@ -19,6 +19,6 @@ No GitHub, abre **Actions → LFS source preparation → Run workflow**. Podes e
 5. Adicionar as dependências do BLFS para Xorg, áudio e LXQt.
 6. Publicar a ISO como artefacto/release.
 
-O runner hospedado do GitHub tem recursos e duração limitados para uma compilação LFS completa. As etapas serão separadas e medidas antes de tentar compilar toda a distribuição num único job.
+O workflow instala as ferramentas extra do host e confirma os pré-requisitos antes de preparar a árvore. A compilação completa de LFS ainda não foi implementada.
 
 Referências: [livro LFS 12.3-systemd](https://www.linuxfromscratch.org/lfs/view/12.3-systemd/) e [downloads oficiais](https://www.linuxfromscratch.org/lfs/downloads/12.3-systemd/).
