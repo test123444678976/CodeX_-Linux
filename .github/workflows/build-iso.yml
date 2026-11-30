@@ -1,57 +1,31 @@
-name: Build LXQt Live ISO
+name: Build LFS system image
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/build-iso.yml'
 
 permissions:
   contents: read
 
 jobs:
-  build-iso:
+  lfs:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 360
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Alpine Linux live ISO with LXQt
+      - uses: actions/checkout@v4
+      - name: Install LFS host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison gawk texinfo wget xz-utils file python3 bc
+          df -h /
+      - name: Build LFS
         run: |
           set -euxo pipefail
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
-          mkdir -p liveiso/config
-          cd liveiso
-          lb config \
-            --distribution bookworm \
-            --archive-areas "main contrib non-free-firmware" \
-            --debian-installer none \
-            --binary-images iso-hybrid \
-            --bootappend-live "boot=live components username=codex" \
-            --linux-flavours amd64 \
-            --debian-installer-gui false
-          mkdir -p config/package-lists
-          cat > config/package-lists/lxqt.list.chroot <<'EOF'
-          live-boot
-          live-config
-          live-config-systemd
-          lxqt
-          sddm
-          network-manager
-          sudo
-          firefox-esr
-          EOF
-          lb build
-          mkdir -p ../dist
-          cp live-image-amd64.hybrid.iso ../dist/codex-lxqt-live-amd64.iso
-
-      - name: Upload ISO artifact
+          chmod +x scripts/build-lfs.sh
+          sudo scripts/build-lfs.sh
+      - name: Upload root filesystem archive
         uses: actions/upload-artifact@v4
         with:
-          name: codex-lxqt-live-iso
-          path: dist/*.iso
+          name: codex-lfs-rootfs
+          path: dist/codex-lfs-rootfs.tar.xz
           if-no-files-found: error
           retention-days: 7
