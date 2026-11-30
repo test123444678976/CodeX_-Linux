@@ -10,7 +10,7 @@ check() {
   fi
   printf '%-12s %s\n' "$cmd" "$(command -v "$cmd")"
 }
-for cmd in bash awk bison bzip2 coreutils diff find gawk gcc grep gzip m4 make patch perl python3 sed tar texi2any xz; do
+for cmd in bash awk bison bzip2 diff find gawk gcc grep gzip m4 make patch perl python3 sed tar texi2any xz; do
   check "$cmd"
 done
 if (("${#missing[@]}" > 0)); then
