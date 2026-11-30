@@ -1,16 +1,24 @@
 # CodeX_ Linux
 
-Projeto para construir uma distribuição Linux baseada em Linux From Scratch (LFS), com objetivo de chegar a uma ISO live com LXQt.
+Projeto de distribuição **Linux From Scratch (LFS)** com objetivo de chegar a uma ISO live com LXQt.
 
-## Estado
+## Estado atual
 
-O repositório está a ser preparado. O workflow atual descarrega e verifica as fontes oficiais do LFS 12.3, mas ainda não produz um root filesystem, ISO ou ambiente LXQt.
+O workflow **LFS source validation** descarrega as fontes listadas pelo livro oficial LFS 12.3-systemd e valida os checksums MD5 publicados pelo projeto LFS. Esta etapa **não compila ainda o sistema, não cria root filesystem e não gera ISO**.
 
-## Plano
+## Executar
 
-1. Automatizar toolchain temporária e sistema base conforme o livro LFS.
-2. Construir kernel, initramfs e um sistema de arranque live.
-3. Adicionar Xorg/Wayland e dependências do LXQt, sessão gráfica e áudio.
-4. Empacotar e testar a ISO em QEMU antes de publicar releases.
+No GitHub, abre **Actions → LFS source validation → Run workflow**. O workflow também corre quando scripts ou a configuração do próprio workflow mudam em `main`.
 
-A versão do livro e as fontes devem ser atualizadas em conjunto, seguindo a documentação oficial do LFS.
+## Etapas do projeto
+
+1. Obter e validar fontes LFS.
+2. Automatizar a toolchain temporária e o sistema base seguindo o livro LFS systemd.
+3. Construir kernel e root filesystem de arranque.
+4. Criar a imagem live e validar o arranque em QEMU.
+5. Adicionar as dependências do BLFS para Xorg, áudio e LXQt.
+6. Publicar a ISO como artefacto/release.
+
+O runner hospedado do GitHub tem recursos e duração limitados para uma compilação LFS completa. As etapas serão separadas e medidas antes de tentar compilar toda a distribuição num único job.
+
+Referências: [livro LFS 12.3-systemd](https://www.linuxfromscratch.org/lfs/view/12.3-systemd/) e [downloads oficiais](https://www.linuxfromscratch.org/lfs/downloads/12.3-systemd/).
